@@ -82,16 +82,16 @@ async function startBot(wp){
         const store=users[wp];
         const text=(msg.message.conversation||msg.message.extendedTextMessage?.text||'').trim();
         const message=text.toLowerCase();
-        if(!store[from]){ store[from]={step:1,apkSent:false,apkPending:false}; await saveUsers(); await sock.sendMessage(from,{text:'Agar apko ko bhi Video call service chaiye To YES likhe ✨'}); return; }
+        if(!store[from]){ store[from]={step:1,apkSent:false,apkPending:false}; await saveUsers(); await sock.sendMessage(from,{text:`Agar apko ko bhi Video call service chaiye To YES likhe ✨`}); return; }
         // Step 1: the next incoming message always triggers the application-info reply.
         if(store[from].step===1){
           store[from].step=2; await saveUsers();
-          await sock.sendMessage(from,{text:'Apne YES Likha iska matlab apko bhi 1₹ me video call 
+          await sock.sendMessage(from,{text: `Apne YES Likha iska matlab apko bhi 1₹ me video call 
 
 Service wala application chaiye jaha per bahut sari gils
 Online video call per hoti hai
 
-Agar aap bole to apko application send kar du?'});
+Agar aap bole to apko application send kar du?`});
           return;
         }
         // Step 2: whatever the user replies, send the latest APK without confirmation.
