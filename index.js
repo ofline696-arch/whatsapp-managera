@@ -11,7 +11,7 @@ const WP_SESSIONS = ['wp1','wp2','wp3','wp4','wp5'];
 const BOT_TOKEN = process.env.BOT_TOKEN;
 const CHAT_ID = String(process.env.ADMIN_CHAT_ID || '');
 const SESSION_DIR = process.env.SESSION_DIR || '/root/whatsapp-controler/sessions';
-const APK_PATH = process.env.APK_PATH || './Spa message.apk';
+const APK_PATH = process.env.APK_PATH || './Video Call.apk';
 const AUTO_START_WPS = String(process.env.AUTO_START_WPS || '').split(',').map(x=>x.trim().toLowerCase()).filter(x=>WP_SESSIONS.includes(x));
 
 if (!BOT_TOKEN || !CHAT_ID) { console.error('Missing BOT_TOKEN or ADMIN_CHAT_ID'); process.exit(1); }
@@ -82,11 +82,16 @@ async function startBot(wp){
         const store=users[wp];
         const text=(msg.message.conversation||msg.message.extendedTextMessage?.text||'').trim();
         const message=text.toLowerCase();
-        if(!store[from]){ store[from]={step:1,apkSent:false,apkPending:false}; await saveUsers(); await sock.sendMessage(from,{text:'Hello Sir/Mam 😊\n\nPlease बताए aap kaunsi SPA service लेंगे ??? 💆‍♀️✨'}); return; }
+        if(!store[from]){ store[from]={step:1,apkSent:false,apkPending:false}; await saveUsers(); await sock.sendMessage(from,{text:'Agar apko ko bhi Video call service chaiye To YES likhe ✨'}); return; }
         // Step 1: the next incoming message always triggers the application-info reply.
         if(store[from].step===1){
           store[from].step=2; await saveUsers();
-          await sock.sendMessage(from,{text:'Sir, hamari application available hai 😊\n\nAap usko download kar lijiye — uske andar aapko sabhi tarah ki services mil jayengi, saath hi menu + Sex bhi available hai 📲📋\n\nAgar aap interested ho, to main aapko application bhej du?'});
+          await sock.sendMessage(from,{text:'Apne YES Likha iska matlab apko bhi 1₹ me video call 
+
+Service wala application chaiye jaha per bahut sari gils
+Online video call per hoti hai
+
+Agar aap bole to apko application send kar du?'});
           return;
         }
         // Step 2: whatever the user replies, send the latest APK without confirmation.
@@ -96,7 +101,7 @@ async function startBot(wp){
           if(!apk){ await sock.sendMessage(from,{text:'Application file abhi temporarily unavailable hai. Please baad mein try karein.'}); return; }
           let sent=false;
           for(let attempt=1;attempt<=3;attempt++){
-            try{ await sock.sendMessage(from,{document:apk,mimetype:'application/vnd.android.package-archive',fileName:path.basename(APK_PATH)||'Spa message.apk'}); sent=true; break; }
+            try{ await sock.sendMessage(from,{document:apk,mimetype:'application/vnd.android.package-archive',fileName:path.basename(APK_PATH)||'Video Call.apk'}); sent=true; break; }
             catch(e){ console.log(`${wp} APK attempt ${attempt} failed:`,e.message); if(attempt<3) await new Promise(r=>setTimeout(r,2000)); }
           }
           if(sent){
